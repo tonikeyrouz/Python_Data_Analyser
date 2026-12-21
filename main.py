@@ -1,6 +1,8 @@
 import pandas as pd 
 import numpy as np
-import matplotlib as plt
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 
 
 def load_data(path):
@@ -29,13 +31,34 @@ def clean_data(df):
     
 
 
+def visualize_data(df):
+    text_cols = df.select_dtypes(exclude ="number").columns
+
+    for col in text_cols:
+        count = df[col].value_counts()
+
+        if len(count) > 20:
+            continue
+
+
+    plt.figure()
+    plt.bar(count.index, count.values)
+    plt.title(f"Count of {col}")
+    plt.xlabel(col)
+    plt.ylabel("Count")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig(f"{col}_counts.png")
+    plt.show()
+
+
+
 
 
 
 
 df = load_data('pokemon_gen1.csv')
-inspect_data(df)
 
-print(clean_data(df).head())
+df = clean_data(df)
 
-    
+visualize_data(df)
